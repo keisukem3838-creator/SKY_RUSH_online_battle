@@ -3,7 +3,7 @@ services:
     name: sky-rush
     runtime: static
     plan: free
-    buildCommand: ""
+    buildCommand: "cat parts/index.part*.txt > index.html"
     staticPublishPath: .
     routes:
       - type: rewrite
