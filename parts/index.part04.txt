@@ -242,14 +242,14 @@ function mpSendHit(weapon,damage,position){
   multiplayer.lastHitAt=performance.now();
   mpUpdateHpHud();
   if(multiplayer.remoteHp<=0)mpDefeatRemote();
-  if($('status')){$('status').textContent=(weapon==='missile'?'MISSILE HIT! 相手HP -20':'HIT! 相手HP -5')+'（残り'+multiplayer.remoteHp+'）';$('status').style.color='#ffd28a';}
+  if($('status')){$('status').textContent=(weapon==='missile'?'MISSILE HIT! 相手HP -15':'HIT! 相手HP -3')+'（残り'+multiplayer.remoteHp+'）';$('status').style.color='#ffd28a';}
 }
 function mpReceiveHit(payload){
   const senderId=payload&&(payload.playerId||payload.shooterId);
   if(!payload||!senderId||senderId===multiplayer.playerId||payload.targetId!==multiplayer.playerId)return;
   if(!mpBattleActive()||crashed||multiplayer.hp<=0)return;
   if(senderId!==multiplayer.opponentId&&performance.now()-multiplayer.remoteLastSeen<2500)return;
-  const damage=payload.weapon==='missile'?20:(payload.weapon==='gun'?5:0);
+  const damage=payload.weapon==='missile'?15:(payload.weapon==='gun'?3:0);
   if(!damage||payload.damage!==damage||typeof payload.hitId!=='string')return;
   if(multiplayer.seenHits.has(payload.hitId))return;
   multiplayer.seenHits.add(payload.hitId);
@@ -1161,7 +1161,7 @@ function updateMachineGun(dt){
     const b=bullets[i],start=b.mesh.position.clone();b.life-=dt;b.mesh.position.addScaledVector(b.velocity,dt);let hit=false;
     if(segmentHitsRemoteAircraft(start,b.mesh.position)){
       spawnParticleAt('fire',b.mesh.position,b.velocity.clone().normalize().multiplyScalar(-4),.22,.9);
-      mpSendHit('gun',5,b.mesh.position);hit=true;
+      mpSendHit('gun',3,b.mesh.position);hit=true;
     }
     if(!hit)for(const ship of carriers){if(ship.exploded)continue;if(segmentHitsCarrier(ship,start,b.mesh.position)){
       ship.hp=Math.max(0,ship.hp-5);spawnParticleAt('fire',b.mesh.position,b.velocity.clone().normalize().multiplyScalar(-4),.22,.8);
@@ -1205,7 +1205,7 @@ function updateMissileProjectiles(dt){
     if(segmentHitsRemoteAircraft(start,m.mesh.position)){
       spawnParticleAt('fire',m.mesh.position,m.direction.clone().multiplyScalar(-5),.72,3.0);
       spawnParticleAt('smoke',m.mesh.position,m.direction.clone().multiplyScalar(-1.8),1.15,4.2);
-      mpSendHit('missile',20,m.mesh.position);hit=true;
+      mpSendHit('missile',15,m.mesh.position);hit=true;
     }
     if(!hit)for(const ship of carriers){if(ship.exploded)continue;if(segmentHitsCarrier(ship,start,m.mesh.position)){
       ship.hp=Math.max(0,ship.hp-50);
