@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: sky-rush
+    runtime: static
+    plan: free
+    buildCommand: ""
+    staticPublishPath: .
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

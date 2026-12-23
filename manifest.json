@@ -1,0 +1,20 @@
+{
+  "name": "SKY RUSH オンライン対戦",
+  "short_name": "SKY RUSH",
+  "description": "ブラウザで遊べるオンライン対戦フライトゲーム",
+  "lang": "ja",
+  "start_url": ".",
+  "scope": ".",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0b5678",
+  "theme_color": "#0b5678",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
